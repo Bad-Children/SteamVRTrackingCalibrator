@@ -2,6 +2,8 @@
 
 在 PICO Connect → SteamVR 的驱动输入边界工作的按设备追踪校准工具。它不修改 PICO/SteamVR 原文件，不触碰游戏；SteamVR Home、原生 OpenVR 游戏和 SteamVR OpenXR 都读取同一份调理后的姿态。
 
+**解决躺着或在有限空间玩 VR 的问题。** 通过按设备放大或缩小头显与手柄的追踪位移，让有限的物理移动映射成所需的虚拟空间位移，在不改变真实旋转的前提下扩展可及范围。
+
 ![应用图标](src/ui/overlay/assets/svt-256.png)
 
 版本：v0.6，Windows x64。GitHub 仓库只保存 **源码、根目录项目说明和编译脚本**；可直接下载的编译成品作为 GitHub Releases 附件发布，不放在Git分支里。
