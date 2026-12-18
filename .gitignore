@@ -1,26 +1,17 @@
+# 本机目录：编译输出、安装后的运行版、开发文档和第三方构建依赖，不进入源码仓库
 /build/
 /runtime/
 /docs/
-/release/
-/out/
+/resources/
+
+# CMake / Visual Studio 用户状态
 /.vs/
 *.user
 *.suo
-*.dsh-install-tmp
-*.tmp
+
+# Python 图标生成器产生的字节码缓存
 __pycache__/
 *.pyc
 
-# Local verification backups/logs contain machine-specific paths and are not runtime source.
-/state/
-
-# Large third-party download caches/SDK checkouts are restored locally from
-# resources/manifest.json; only our small branding assets and manifest are tracked.
-# Development-only material (kept locally, not part of the published product repository).
-/tests/
-/tools/
-/src/experimental/
-/scripts/experimental/
-/docs/modules/openvr_proxy_experimental.md
-/docs/modules/openxr_layer_experimental.md
-/resources/
+# 临时文件
+*.tmp
