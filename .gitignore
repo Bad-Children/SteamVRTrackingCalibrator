@@ -1,0 +1,25 @@
+/build/
+/runtime/
+/docs/
+/out/
+/.vs/
+*.user
+*.suo
+*.dsh-install-tmp
+*.tmp
+__pycache__/
+*.pyc
+
+# Local verification backups/logs contain machine-specific paths and are not runtime source.
+/state/
+
+# Large third-party download caches/SDK checkouts are restored locally from
+# resources/manifest.json; only our small branding assets and manifest are tracked.
+# Development-only material (kept locally, not part of the published product repository).
+/tests/
+/tools/
+/src/experimental/
+/scripts/experimental/
+/docs/modules/openvr_proxy_experimental.md
+/docs/modules/openxr_layer_experimental.md
+/resources/
