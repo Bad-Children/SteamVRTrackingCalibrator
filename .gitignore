@@ -1,6 +1,7 @@
 /build/
 /runtime/
 /docs/
+/release/
 /out/
 /.vs/
 *.user

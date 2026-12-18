@@ -61,6 +61,6 @@ echo       %ROOT%build\Release\svt_overlay.exe
 echo       %ROOT%build\Release\openvr_api.dll
 echo       %ROOT%build\Release\pico_proxy_driver\bin\win64\driver_pico.dll
 echo       %ROOT%build\Release\install.cmd (install/start/uninstall/README staged)
-echo [SVT] build\Release is a complete runnable package matching release\.
-echo [SVT] build\ is regenerable and ignored by Git. The ready-to-distribute template is release\.
+echo [SVT] build\Release is the complete runnable package; ZIP it for GitHub Releases.
+echo [SVT] build\ is regenerable and ignored by Git. Source, scripts and root README are the repo.
 exit /b 0

@@ -4,7 +4,7 @@
 
 ![应用图标](src/ui/overlay/assets/svt-256.png)
 
-版本：v0.6，Windows x64。GitHub 提交内容只有 **发布版、源码、说明文档**（加仓库必需构建元文件）。
+版本：v0.6，Windows x64。GitHub 仓库只保存 **源码、根目录项目说明和编译脚本**；可直接下载的编译成品作为 GitHub Releases 附件发布，不放在Git分支里。
 
 ## 功能
 
@@ -26,12 +26,12 @@
 - 按钮操作把值吸附到 `initialStep` 网格（范围±100）；旧版长浮点值在新版首次启动时自动清理并保存。手动输入可任意值，下次按钮操作再吸附。
 - 参数在运行版的 `data\gain_input.json`，保存后 Overlay 自动重载，不用重启或重编译。字段：`initialStep`(0,10]、`growthExponent`[0,10]/s、`holdStartDelaySeconds`[0,2]、`debounceSeconds`[0,2]；无效修改会在日志提示并保留上次有效值。
 
-## 发布版：可直接下载的成品
+## 下载发布版
 
-仓库的 `release\SteamVRTrackingCalibrator\` 是干净发布模板，只含我们自己的程序、安装/启动脚本和简短运行说明：
+已发布成品：[GitHub Releases v0.6](https://github.com/Hop-Children/SteamVRTrackingCalibrator/releases/tag/v0.6)。下载附件 `SteamVRTrackingCalibrator-v0.6-win64.zip`，解压后是完整运行包。仓库源码树中不再保留 `release\` 目录或重复的编译二进制。
 
 ```text
-release\SteamVRTrackingCalibrator\
+SteamVRTrackingCalibrator\
 ├─ svt_overlay.exe                   设置界面（图标/版本资源已嵌入）
 ├─ openvr_api.dll                    真正 Valve OpenVR 客户端库（Overlay用）
 ├─ pico_proxy_driver\                我们编译的 PICO→SteamVR 包装驱动
@@ -44,11 +44,11 @@ release\SteamVRTrackingCalibrator\
 └─ README.txt                         运行版简短说明
 ```
 
-发布模板**不包含** PICO 的驱动或资源、不包含任何链接，也没有 `data`、`state` 或配置模板。配置由程序第一次运行自动生成。
+发布包**不包含** PICO 的驱动或资源、不包含任何链接，也没有 `data`、`state` 或配置模板。配置由程序第一次运行自动生成。
 
-### 安装（把发布版复制到本地）
+### 安装
 
-1. 可以把整个 `release\SteamVRTrackingCalibrator\` 复制到任意本地目录作为**运行版**。本项目本机当前运行版是 `runtime\SteamVRTrackingCalibrator\`；`runtime/` 是本机安装结果，不进 Git。
+1. 把下载的 ZIP 解压得到 `SteamVRTrackingCalibrator\`，可放到任意本地目录作为**运行版**。本项目本机当前运行版是 `runtime\SteamVRTrackingCalibrator\`；`runtime/`、`build/` 都是本机结果，不进 Git。
 2. 确保已装 PICO Connect 和 SteamVR，运行运行版里的 `install.cmd`。
    - 自动识别 PICO：注册表卸载项、运行中的 PICO Connect 路径、常见安装位置。
    - 找不到时弹出文件夹选择框；也可 `install.cmd -Pick` 或 `install.cmd -PicoRoot "D:\Program Files\PICO Connect"`。
@@ -61,7 +61,7 @@ release\SteamVRTrackingCalibrator\
 
 ### 运行配置在哪里
 
-**配置只在运行版的 `data\` 里，项目源码/发布模板里没有配置目录。** 首次启动 Overlay 时自动生成：
+**配置只在运行版的 `data\` 里，项目源码/发布包里没有配置目录。** 首次启动 Overlay 时自动生成：
 
 - `data\active_profile.json`：总开关、零点代次、同步开关、三设备倍率/偏移。
 - `data\gain_input.json`：步进参数，可编辑自动重载。
@@ -69,7 +69,7 @@ release\SteamVRTrackingCalibrator\
 - `data\overlay.log`、`data\pico_proxy_driver.log`：运行日志。
 - `state\backups\openvrpaths_backup.json`：安装时原始 SteamVR 驱动注册备份。
 
-程序用自身模块位置解析数据路径，不依赖开发目录绝对路径：Overlay 使用 EXE 同目录 `data\`；包装 DLL 位于 `pico_proxy_driver\bin\win64`，向上三级取运行版根目录的 `data\`。所以复制发布版到任何位置后运行版都读写自己的文件，不会回写 Program Files 或别的目录。
+程序用自身模块位置解析数据路径，不依赖开发目录绝对路径：Overlay 使用 EXE 同目录 `data\`；包装 DLL 位于 `pico_proxy_driver\bin\win64`，向上三级取运行版根目录的 `data\`。所以复制运行包到任何位置后都读写自己的文件，不会回写 Program Files 或别的目录。
 
 ## 源码与结构
 
@@ -92,7 +92,7 @@ src/
 
 要求：Windows x64、Visual Studio Build Tools 2022（MSVC C++20）、CMake；第三方依赖版本：OpenVR v2.18.4、Dear ImGui v1.93.1、nlohmann/json v3.12.0、Python+Pillow（仅重建图标用）。本机 `resources\sdk`、`resources\third_party` 是构建依赖缓存，不属于提交内容（`.gitignore` 全部忽略 `/resources/`），重新克隆后按相同版本准备。
 
-根目录的 **`build.cmd`** 是完整编译入口：自动查找本机CMake，检查本地依赖，使用根 CMakeLists 指向 `src` 源码，配置到 `build\native`，编译 Release 到 `build\Release`，并把 `src\packaging` 的安装/启动/卸载脚本和README同步进去。编译后的 `build\Release` 是完整运行包，与 `release` 模板文件树和哈希一致。可直接双击或在命令行运行：
+根目录的 **`build.cmd`** 是完整编译入口：自动查找本机CMake，检查本地依赖，使用根 CMakeLists 指向 `src` 源码，配置到 `build\native`，编译 Release 到 `build\Release`，并把 `src\packaging` 的安装/启动/卸载脚本和README同步进去。编译后的 `build\Release` 就是完整可直接安装的运行包。可直接双击或在命令行运行：
 
 ```powershell
 .\build.cmd
@@ -105,7 +105,7 @@ cmake -S . -B build/native -G 'Visual Studio 17 2022' -A x64
 cmake --build build/native --config Release --parallel 8
 ```
 
-输出 `build/Release/svt_overlay.exe`、`openvr_api.dll`、`pico_proxy_driver/bin/win64/driver_pico.dll`。`build/` 全部可再生、不进Git；把编译输出复制到 `release` 模板对应路径即可重新打包。发布脚本与图标资源已在源码树中。重建图标：
+输出目录 `build/Release` 包含 `svt_overlay.exe`、`openvr_api.dll`、`pico_proxy_driver/bin/win64/driver_pico.dll`、manifest、安装/启动/卸载脚本及 `README.txt`。`build/` 全部可再生、不进Git；发布新版本时把 `build\Release\` 内容作为 `SteamVRTrackingCalibrator\` 目录压成 ZIP，创建 Git tag 并上传到 GitHub Releases。打包脚本源和图标资源都在源码树中。重建图标：
 
 ```powershell
 python src\ui\overlay\assets\generate_branding.py
@@ -116,4 +116,4 @@ python src\ui\overlay\assets\generate_branding.py
 - 仅支持 Windows x64，实机验证 PICO Connect 10.6.6 / SteamVR 当前环境；PICO 更新可能改变驱动内部接口。
 - 修改的是 PICO 后端提交给 SteamVR 的 HMD/左右手位置、线速度；不修改游戏插件，不注入游戏。
 - PICO 原版驱动/资源通过运行版本地符号链接/Junction 引用；删除或移动 PICO/运行版后需重新运行 `install.cmd`。
-- GitHub 不提交 `build/`、`runtime/`、`resources/` 和本机备份日志；提交只含源码、说明文档和可下载发布版。
+- GitHub 分支只提交源码、根目录 README 和构建配置；不提交 `build/`、`release/`、`runtime/`、`resources/`、开发文档和本机日志。编译成品只在 GitHub Releases 附件中发布。
